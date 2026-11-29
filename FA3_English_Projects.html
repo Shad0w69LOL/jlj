@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FA-3 English Projects | Biodiversity & Wings of Fire</title>
+<style>
+  :root {
+    --ink: #243044;
+    --muted: #617086;
+    --green: #26734d;
+    --green-light: #eaf5ed;
+    --blue: #245b91;
+    --blue-light: #edf4fb;
+    --paper: #ffffff;
+    --line: #dce4ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #edf1f5;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.72;
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; justify-content: center; gap: 12px;
+    padding: 12px; background: rgba(255,255,255,.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .toolbar button {
+    border: 0; border-radius: 8px; padding: 10px 16px;
+    color: white; background: #26364a; font: 600 14px Arial, sans-serif;
+    cursor: pointer;
+  }
+  .toolbar button:hover { opacity: .86; }
+  .page {
+    width: min(900px, calc(100% - 28px));
+    margin: 28px auto; padding: 54px 64px;
+    background: var(--paper); box-shadow: 0 8px 28px #20304018;
+    border-radius: 12px;
+  }
+  .cover {
+    min-height: 650px; display: flex; flex-direction: column;
+    justify-content: center; text-align: center;
+    border: 3px double var(--green); outline: 1px solid #b9d6c4;
+    outline-offset: -13px; padding: 42px;
+  }
+  .cover.book { border-color: var(--blue); outline-color: #bfd2e7; }
+  .eyebrow {
+    font: 700 13px Arial, sans-serif; letter-spacing: 3px;
+    color: var(--muted); text-transform: uppercase;
+  }
+  h1 {
+    font: 800 clamp(34px, 6vw, 54px)/1.12 Arial, sans-serif;
+    letter-spacing: 1px; margin: 18px 0; color: var(--green);
+  }
+  .book h1 { color: var(--blue); }
+  .subtitle { font-size: 20px; color: var(--muted); }
+  .cover img {
+    width: 100%; max-height: 270px; object-fit: cover;
+    border-radius: 12px; margin: 24px auto; box-shadow: 0 5px 18px #0002;
+  }
+  .cover .details { margin-top: 26px; font: 15px/2 Arial, sans-serif; }
+  h2 {
+    color: var(--green); font: 750 25px/1.25 Arial, sans-serif;
+    border-bottom: 2px solid #d7e9dc; padding-bottom: 9px;
+    margin: 32px 0 14px;
+  }
+  .book-section h2 { color: var(--blue); border-color: #d8e5f2; }
+  h3 { font: 700 18px Arial, sans-serif; margin: 20px 0 8px; }
+  p { margin: 10px 0 14px; text-align: justify; }
+  ul, ol { padding-left: 25px; }
+  li { margin: 7px 0; }
+  .hero {
+    width: 100%; max-height: 330px; object-fit: cover;
+    border-radius: 12px; margin: 14px 0 18px;
+  }
+  figure { margin: 20px 0; }
+  figure img {
+    display: block; width: 100%; max-height: 330px;
+    object-fit: cover; border-radius: 12px;
+  }
+  figcaption {
+    text-align: center; color: var(--muted);
+    font: italic 13px Arial, sans-serif; margin-top: 7px;
+  }
+  .callout {
+    padding: 16px 20px; margin: 22px 0;
+    border-left: 5px solid var(--green);
+    background: var(--green-light); border-radius: 0 8px 8px 0;
+  }
+  .book-section .callout { border-color: var(--blue); background: var(--blue-light); }
+  .slogan {
+    text-align: center; font: 700 19px/1.5 Arial, sans-serif;
+    color: var(--green); padding: 20px 12px;
+    border: 1px dashed #a8cdb4; border-radius: 10px; margin: 24px 0;
+  }
+  .book-section .slogan { color: var(--blue); border-color: #b5cbe2; }
+  .index-list { columns: 2; }
+  .rating { font: 700 20px Arial, sans-serif; color: var(--blue); text-align: center; }
+  .bibliography li { margin-bottom: 5px; }
+  .footer {
+    border-top: 1px solid var(--line); margin-top: 36px; padding-top: 12px;
+    color: var(--muted); font: 12px Arial, sans-serif; text-align: center;
+  }
+  .page-break { break-before: page; }
+  @media print {
+    body { background: white; }
+    .toolbar { display: none; }
+    .page {
+      width: 100%; margin: 0; padding: 18mm 19mm;
+      box-shadow: none; border-radius: 0;
+      break-after: page;
+    }
+    .cover { min-height: 250mm; }
+    h2, h3 { break-after: avoid; }
+    img { break-inside: avoid; }
+  }
+  @media (max-width: 650px) {
+    .page { padding: 28px 22px; }
+    .cover { min-height: 560px; padding: 28px; }
+    .index-list { columns: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button onclick="document.getElementById('biodiversity').scrollIntoView({behavior:'smooth'})">Biodiversity</button>
+  <button onclick="document.getElementById('wings').scrollIntoView({behavior:'smooth'})">Wings of Fire</button>
+</div>
+
+<section class="page cover">
+  <div class="eyebrow">FA-3 • English Project</div>
+  <h1>BIODIVERSITY</h1>
+  <div class="subtitle">Importance, Protection and Conservation of Life on Earth</div>
+  <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=85" alt="Sunlight falling through a green forest">
+  <div class="details">
+    <strong>Submitted by:</strong> __________________________<br>
+    <strong>Class & Section:</strong> ________________________<br>
+    <strong>Roll Number:</strong> ___________________________<br>
+    <strong>School:</strong> ________________________________
+  </div>
+</section>
+
+<main class="page" id="biodiversity">
+  <h2>1. Introduction</h2>
+  <p>Biodiversity refers to the variety of living organisms found on Earth, including plants, animals, birds, insects and microorganisms. It includes the diversity of life in forests, grasslands, rivers, oceans, deserts and other ecosystems.</p>
+  <p>Every living organism plays an important role in maintaining the balance of nature. Biodiversity makes our planet beautiful, healthy and suitable for life. It is an essential part of our environment and must be protected for future generations.</p>
+  <figure>
+    <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1400&q=85" alt="Wild deer in a natural green habitat">
+    <figcaption>Wildlife and plants are important parts of Earth's biodiversity.</figcaption>
+  </figure>
+
+  <h2>2. Types of Biodiversity</h2>
+  <p>Biodiversity can be classified into three main types:</p>
+  <h3>1. Genetic Diversity</h3>
+  <p>It refers to the differences in genes within the same species. For example, different varieties of rice, mangoes and other crops show genetic diversity.</p>
+  <h3>2. Species Diversity</h3>
+  <p>It refers to the variety of different species of plants, animals and microorganisms found in a particular region.</p>
+  <h3>3. Ecosystem Diversity</h3>
+  <p>It refers to the variety of natural habitats and ecosystems, such as forests, deserts, wetlands, grasslands and oceans.</p>
+
+  <h2>3. Importance of Biodiversity</h2>
+  <p>Biodiversity is extremely important for the survival of life on Earth.</p>
+  <ol>
+    <li><strong>Maintains ecological balance:</strong> Every organism has a role in the food chain and helps maintain the balance of nature.</li>
+    <li><strong>Provides food:</strong> Plants and animals provide us with fruits, vegetables, grains, milk and other food resources.</li>
+    <li><strong>Medicinal value:</strong> Many medicines are obtained from plants and other natural resources.</li>
+    <li><strong>Purifies air and water:</strong> Plants absorb carbon dioxide, release oxygen and help maintain clean air.</li>
+    <li><strong>Supports agriculture:</strong> Insects like bees and butterflies help in pollination, which is essential for crop production.</li>
+    <li><strong>Controls climate:</strong> Forests absorb carbon dioxide and help regulate temperature and rainfall.</li>
+    <li><strong>Economic importance:</strong> Biodiversity supports agriculture, forestry, fisheries and tourism.</li>
+  </ol>
+  <figure>
+    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1400&q=85" alt="Flowers visited by pollinating insects">
+    <figcaption>Pollinators such as bees and butterflies support plant reproduction and agriculture.</figcaption>
+  </figure>
+
+  <h2>4. Threats to Biodiversity</h2>
+  <p>Today, biodiversity is facing several serious threats due to human activities and environmental changes.</p>
+  <ul>
+    <li><strong>Deforestation:</strong> Cutting down trees destroys the natural habitats of many organisms.</li>
+    <li><strong>Pollution:</strong> Air, water and soil pollution harm plants, animals and microorganisms.</li>
+    <li><strong>Climate change:</strong> Rising temperatures and changing weather patterns affect the survival of many species.</li>
+    <li><strong>Hunting and poaching:</strong> Illegal hunting reduces the population of several wild animals.</li>
+    <li><strong>Habitat destruction:</strong> Construction of roads, buildings and industries destroys natural ecosystems.</li>
+    <li><strong>Overexploitation:</strong> Excessive use of forests, water and other natural resources disturbs ecological balance.</li>
+  </ul>
+
+  <h2>5. Methods of Conserving Biodiversity</h2>
+  <h3>1. Afforestation</h3>
+  <p>Planting more trees and restoring forests helps provide shelter and food for wildlife.</p>
+  <h3>2. Establishing Protected Areas</h3>
+  <p>National parks, wildlife sanctuaries and biosphere reserves protect endangered species and their habitats.</p>
+  <h3>3. Preventing Pollution</h3>
+  <p>Reducing plastic usage, treating industrial waste and maintaining cleanliness help protect the environment.</p>
+  <h3>4. Protecting Endangered Species</h3>
+  <p>Strict laws should be implemented to prevent illegal hunting and poaching of wild animals.</p>
+  <h3>5. Sustainable Use of Resources</h3>
+  <p>We should use natural resources carefully and avoid unnecessary wastage.</p>
+  <h3>6. Promoting Environmental Awareness</h3>
+  <p>Schools and communities should organise awareness programmes, tree-plantation drives and cleanliness campaigns.</p>
+  <h3>7. Recycling and Reusing</h3>
+  <p>Recycling paper, plastic, glass and other materials reduces pressure on natural resources.</p>
+  <figure>
+    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1400&q=85" alt="A person planting a young green plant">
+    <figcaption>Planting and caring for trees is one practical way to help nature.</figcaption>
+  </figure>
+
+  <h2>6. Role of Students in Biodiversity Conservation</h2>
+  <p>Students can contribute to protecting biodiversity through simple actions:</p>
+  <ul>
+    <li>Plant trees and take care of them.</li>
+    <li>Avoid wasting water and electricity.</li>
+    <li>Never disturb birds' nests or harm wildlife.</li>
+    <li>Reduce the use of plastic.</li>
+    <li>Keep surroundings clean.</li>
+    <li>Spread awareness about environmental protection.</li>
+    <li>Participate in nature conservation activities.</li>
+  </ul>
+
+  <h2>7. Conclusion</h2>
+  <p>Biodiversity is the foundation of life on Earth. It provides us with food, medicines, clean air and water while maintaining ecological balance. However, human activities are continuously threatening the existence of many species.</p>
+  <p>It is our responsibility to protect plants, animals and their natural habitats. Even small efforts by individuals can make a significant difference. We must remember that protecting biodiversity means protecting our own future.</p>
+  <div class="slogan">“Save Biodiversity, Save Nature, Save Life!”</div>
+  <div class="footer">FA-3 English Project • Biodiversity</div>
+</main>
+
+<section class="page cover book page-break">
+  <div class="eyebrow">FA-3 • English Book Review</div>
+  <h1>WINGS OF FIRE</h1>
+  <div class="subtitle">An Autobiography of Dr. A.P.J. Abdul Kalam<br>Co-authored with Arun Tiwari</div>
+  <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1400&q=85" alt="Books arranged on a shelf">
+  <div class="details">
+    <strong>Submitted by:</strong> __________________________<br>
+    <strong>Class & Section:</strong> ________________________<br>
+    <strong>Roll Number:</strong> ___________________________<br>
+    <strong>School:</strong> ________________________________
+  </div>
+</section>
+
+<main class="page book-section" id="wings">
+  <h2>1. Introduction to the Book</h2>
+  <p><em>Wings of Fire</em> is the autobiography of Dr. A.P.J. Abdul Kalam, one of India's most respected scientists and former Presidents. The book was written by Dr. Kalam with the help of Arun Tiwari and was first published in 1999.</p>
+  <p>It describes the inspiring journey of Dr. Kalam from his humble childhood in Rameswaram to becoming a successful scientist and the 11th President of India.</p>
+  <p>The book teaches us that determination, hard work, discipline and strong values can help us achieve our dreams, regardless of our background.</p>
+  <figure>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/A._P._J._Abdul_Kalam.jpg/800px-A._P._J._Abdul_Kalam.jpg" alt="Portrait of Dr. A. P. J. Abdul Kalam">
+    <figcaption>Dr. A. P. J. Abdul Kalam (1931–2015)</figcaption>
+  </figure>
+
+  <h2>2. Childhood and Family Background</h2>
+  <p>Dr. Avul Pakir Jainulabdeen Abdul Kalam was born on 15 October 1931 in Rameswaram, Tamil Nadu.</p>
+  <p>He belonged to a humble Tamil Muslim family. His father, Jainulabdeen, was a boat owner who was known for his honesty, wisdom and simplicity. His mother, Ashiamma, was a kind-hearted woman who always helped others.</p>
+  <p>Although his family was not wealthy, Kalam enjoyed a happy childhood filled with love, discipline and good values.</p>
+  <p>As a young boy, he worked hard and even distributed newspapers to support his family. He was curious about the world around him and developed a strong interest in learning.</p>
+  <p>His childhood taught him the importance of simplicity, honesty, kindness and hard work.</p>
+
+  <h2>3. Education and Early Struggles</h2>
+  <p>Dr. Kalam completed his early education in Rameswaram and later attended Schwartz Higher Secondary School in Ramanathapuram.</p>
+  <p>He pursued Physics at St. Joseph's College in Tiruchirappalli. After completing his graduation in 1954, he joined the Madras Institute of Technology to study Aeronautical Engineering.</p>
+  <p>He was deeply interested in aircraft and dreamed of becoming a fighter pilot. However, he narrowly missed the opportunity to join the Indian Air Force.</p>
+  <p>Instead of giving up, he continued working towards his goals and began his career in science and technology.</p>
+  <div class="callout"><strong>Lesson:</strong> Failure is not the end; it can be an opportunity to discover new possibilities.</div>
+
+  <h2>4. Achievements as a Scientist</h2>
+  <p>Dr. Kalam made remarkable contributions to India's space and defence programmes.</p>
+  <p>He initially worked with the Defence Research and Development Organisation (DRDO) and later joined the Indian Space Research Organisation (ISRO) in 1969.</p>
+  <p>One of his greatest achievements was serving as the Project Director of India's first indigenous Satellite Launch Vehicle, SLV-III.</p>
+  <p>In July 1980, SLV-III successfully placed the Rohini satellite into near-Earth orbit. This was a major milestone in India's space research programme.</p>
+  <p>Later, he played an important role in India's Integrated Guided Missile Development Programme.</p>
+  <p>His contributions to major scientific projects earned him the popular title <strong>“Missile Man of India.”</strong></p>
+  <p>He received several prestigious awards, including:</p>
+  <ul>
+    <li><strong>Padma Bhushan</strong> – 1981</li>
+    <li><strong>Padma Vibhushan</strong> – 1990</li>
+    <li><strong>Bharat Ratna</strong> – 1997</li>
+  </ul>
+  <figure>
+    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=85" alt="Earth seen from space">
+    <figcaption>India's space programme was an important part of Dr. Kalam's scientific career.</figcaption>
+  </figure>
+
+  <h2>5. Journey to Becoming the President of India</h2>
+  <p>After achieving great success as a scientist, Dr. Kalam continued serving the nation through various important positions.</p>
+  <p>He worked as the Scientific Adviser to the Defence Minister and later as the Principal Scientific Adviser to the Government of India.</p>
+  <p>On 25 July 2002, he became the 11th President of India.</p>
+  <p>He was popularly known as the <strong>“People's President”</strong> because of his simplicity, humility and affection towards ordinary citizens, especially students.</p>
+  <p>During his presidency, he focused on education, scientific development and transforming India into a developed nation.</p>
+  <p>His presidency lasted until 25 July 2007.</p>
+  <p>Even after completing his term, he continued teaching, writing books and interacting with students to encourage them to dream big and contribute to the nation.</p>
+
+  <h2>6. Important Themes and Messages of the Book</h2>
+  <h3>1. Dream Big</h3>
+  <p>We should have high goals in life and work sincerely towards achieving them.</p>
+  <h3>2. Hard Work and Determination</h3>
+  <p>Success does not come easily. Continuous effort, patience and dedication are necessary.</p>
+  <h3>3. Learning from Failure</h3>
+  <p>Failures should not discourage us. Instead, they should motivate us to improve ourselves.</p>
+  <h3>4. Importance of Education</h3>
+  <p>Education develops knowledge, confidence and the ability to solve problems.</p>
+  <h3>5. Humility and Simplicity</h3>
+  <p>Even after achieving great success, we should remain humble and respect others.</p>
+  <h3>6. Teamwork</h3>
+  <p>Great achievements are possible when people work together and support one another.</p>
+  <h3>7. Respect for Teachers and Parents</h3>
+  <p>The guidance and encouragement of parents and teachers play an important role in shaping our future.</p>
+
+  <h2>7. What I Learned from the Book</h2>
+  <p>After reading about Dr. Kalam's life, I understood that our family background and financial condition do not decide our future.</p>
+  <p>His journey inspired me to become more disciplined, hardworking and determined.</p>
+  <p>I learned that we should never give up when we face difficulties. Instead, we must treat challenges as opportunities to learn and grow.</p>
+  <p>The book also taught me to respect my teachers, remain humble and use my knowledge for the benefit of society.</p>
+  <p>Most importantly, it encouraged me to dream of achieving something meaningful and work consistently towards that goal.</p>
+
+  <h2>8. My Opinion About the Book</h2>
+  <p>I found <em>Wings of Fire</em> to be a highly inspiring and meaningful book. It gives readers a detailed understanding of Dr. Kalam's personal life, struggles, achievements and dedication to the nation.</p>
+  <p>The book is especially useful for students because it encourages us to develop good habits, set goals and believe in our abilities.</p>
+  <p>I would recommend this book to every student because it teaches important life lessons through the real experiences of an extraordinary personality.</p>
+  <div class="rating">My Rating: 5 / 5</div>
+
+  <h2>9. Conclusion</h2>
+  <p><em>Wings of Fire</em> is more than just an autobiography; it is a source of motivation and guidance for young minds.</p>
+  <p>Dr. A.P.J. Abdul Kalam proved that a person from a humble background can achieve extraordinary things through education, hard work and determination.</p>
+  <p>His life continues to inspire millions of people across the world.</p>
+  <p>His journey reminds us that we should never stop dreaming, learning and working towards our goals.</p>
+  <div class="slogan">“Dream, Dream, Dream. Dreams transform into thoughts and thoughts result in action.”</div>
+
+  <h2>10. Bibliography</h2>
+  <ol class="bibliography">
+    <li><em>Wings of Fire</em> – Dr. A.P.J. Abdul Kalam and Arun Tiwari.</li>
+    <li>Environmental Science – Biodiversity and Conservation.</li>
+    <li>Official website of the President of India.</li>
+  </ol>
+  <div class="footer">FA-3 English Book Review • Wings of Fire</div>
+</main>
+</body>
+</html>
